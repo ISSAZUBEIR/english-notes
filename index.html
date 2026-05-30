@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Intonation Lesson Plan | Form 2 CBC Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #e0f2e9 0%, #c8e6df 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #1e2f2c;
+        }
+
+        /* Main App Container */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,32,24,0.35);
+            overflow: hidden;
+            border: 1px solid rgba(46, 125, 100, 0.3);
+        }
+
+        /* Header with Tanzania & CBC branding */
+        .lesson-header {
+            background: #1e4a3b;
+            padding: 1.5rem 2rem;
+            color: white;
+            border-bottom: 6px solid #f9b81b;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cbc-badge {
+            background: #f9b81b;
+            color: #1e4a3b;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .flag-motto {
+            font-size: 0.85rem;
+            font-style: italic;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-top: 0.5rem;
+        }
+
+        .subtitle {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Timer and main dashboard */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1.8rem 2rem;
+            background: #fefcf5;
+            border-bottom: 1px solid #d9e2dc;
+        }
+
+        .timer-card {
+            flex: 1;
+            min-width: 180px;
+            background: #1e2f2c;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 15px -5px rgba(0,0,0,0.1);
+        }
+
+        .timer-display {
+            font-size: 3.2rem;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 4px;
+            background: #00000030;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            margin: 0.5rem 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-timer {
+            background: #f9b81b;
+            border: none;
+            color: #1e4a3b;
+            font-weight: bold;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .btn-timer:hover {
+            background: #ffcd5c;
+            transform: scale(0.97);
+        }
+
+        .lesson-meta {
+            flex: 2;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stage-indicator {
+            background: #eef2ef;
+            padding: 0.75rem 1.3rem;
+            border-radius: 2rem;
+            border-left: 8px solid #f9b81b;
+        }
+
+        .stage-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #1e4a3b;
+        }
+
+        .progress-section {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .progress-bar-bg {
+            background: #cfdfd8;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #1e4a3b;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        /* Lesson plan main grid */
+        .plan-grid {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        .steps-panel {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .activity-panel {
+            flex: 3;
+            min-width: 300px;
+            background: #ffffffdd;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            border: 1px solid #bfd9cf;
+        }
+
+        .step-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #cde2d9;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .step-item.active-step {
+            background: #eef7f2;
+            border-left: 8px solid #f9b81b;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transform: translateX(4px);
+        }
+
+        .step-time {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c7a5c;
+            letter-spacing: 0.5px;
+        }
+
+        .step-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0.3rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: #2f4b42;
+        }
+
+        .activity-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e4a3b;
+            border-bottom: 3px dashed #f9b81b;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .activity-content {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #1e2a27;
+            margin-top: 1rem;
+        }
+
+        .interactive-area {
+            background: #f7fdfa;
+            margin-top: 1.8rem;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            border: 1px solid #cfe6dd;
+        }
+
+        .intonation-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sentence-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .sentence {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .intonation-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .intonation-buttons button {
+            background: #e1ece6;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s linear;
+        }
+
+        .intonation-buttons button.rising {
+            border-bottom: 3px solid #2e7d64;
+        }
+
+        .intonation-buttons button.falling {
+            border-bottom: 3px solid #b85c1a;
+        }
+
+        .feedback {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .teacher-talk {
+            background: #fff5e0;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 5px solid #f9b81b;
+        }
+
+        @media (max-width: 780px) {
+            body {
+                padding: 0.8rem;
+            }
+            .dashboard {
+                flex-direction: column;
+            }
+            .plan-grid {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            background: #e6f0ec;
+            color: #2b5e4c;
+            border-top: 1px solid #c0dbd0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="lesson-header">
+        <div class="header-top">
+            <div class="cbc-badge">🇹🇿 COMPETENCE BASED CURRICULUM (CBC) – TANZANIA</div>
+            <div class="flag-motto">📘 Form 2 | English Language | "Uhuru na Umoja"</div>
+        </div>
+        <h1>🎭 Intonation: The Music of Speech</h1>
+        <div class="subtitle">
+            <span>⏱️ Lesson Duration: 30 minutes</span>
+            <span>🎯 Learning Outcome: Use rising & falling intonation to express meaning, attitude & clarity</span>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="timer-card">
+            <div>⏲️ LESSON TIMER</div>
+            <div class="timer-display" id="timerDisplay">30:00</div>
+            <div class="timer-controls">
+                <button class="btn-timer" id="startTimerBtn">▶ Start</button>
+                <button class="btn-timer" id="pauseTimerBtn">⏸ Pause</button>
+                <button class="btn-timer" id="resetTimerBtn">🔄 Reset</button>
+            </div>
+        </div>
+        <div class="lesson-meta">
+            <div class="stage-indicator">
+                <div style="font-size:0.75rem;">Current Stage</div>
+                <div class="stage-name" id="activeStageLabel">Introduction (5 min)</div>
+            </div>
+            <div class="progress-section">
+                <div style="font-size:0.75rem; margin-bottom:0.3rem;">Lesson Progress</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <div id="progressPercent" style="font-size:0.7rem; margin-top:0.3rem;">0% completed</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="plan-grid">
+        <!-- Steps panel (lesson structure) -->
+        <div class="steps-panel">
+            <h3 style="margin-bottom:1rem; color:#1e4a3b;">📖 Lesson Structure (30 min)</h3>
+            <div id="stepsList">
+                <!-- dynamic steps injected from JS -->
+            </div>
+            <div class="teacher-talk" style="margin-top: 1rem;">
+                💡 <strong>CBC Pedagogical Note:</strong> Competency-based learning emphasizes learner engagement. Use real-life scenarios, pair work, and voice modulation to reinforce intonation patterns.
+            </div>
+        </div>
+
+        <!-- Activity panel: shows dynamic content + interactive demo -->
+        <div class="activity-panel" id="activityPanel">
+            <div class="activity-title" id="activityTitle">Introduction</div>
+            <div class="activity-content" id="activityContent">
+                <p>🎤 Welcome to the lesson! Intonation helps us express feelings, ask questions, and show surprise.</p>
+                <p>Let's discover how our voice goes <strong>⬆️ up (rising)</strong> and <strong>⬇️ down (falling)</strong>.</p>
+                <div class="interactive-area">
+                    <strong>🧪 Quick voice warm-up:</strong> Say "Hello?" (rising) vs "Hello." (falling).<br/>
+                    Try now!
+                </div>
+            </div>
+            <div id="interactiveModule">
+                <!-- additional intonation practice will be injected per step -->
+            </div>
+        </div>
+    </div>
+    <footer>
+        📍 Tanzania CBC | Form 2 | English Language Arts — Intonation for clear communication & effective speaking
+    </footer>
+</div>
+
+<script>
+    // Lesson plan data (structured according to 30-min CBC format)
+    const lessonSteps = [
+        {
+            id: 0,
+            title: "📢 Introduction: What is Intonation?",
+            durationMin: 5,
+            startMin: 0,
+            endMin: 5,
+            teacherActivity: "Teacher explains intonation as the 'melody' of speech. Demonstrates rising and falling pitch using simple greetings and yes/no questions vs. wh-questions.",
+            learnerActivity: "Learners listen and echo the teacher's model. Identify differences in tone.",
+            interactivePrompt: "🎧 Listen & Repeat: 'You are coming?' (rising) vs 'You are coming.' (falling). Which shows a question?",
+            activityType: "intro"
+        },
+        {
+            id: 1,
+            title: "🎯 Rising Intonation (Yes/No Questions & listing)",
+            durationMin: 7,
+            startMin: 5,
+            endMin: 12,
+            teacherActivity: "Guide students to use rising pitch for yes/no questions and listing items. Model: 'Are you happy?' ↗️, 'Do you like tea, ↗️ coffee, ↗️ or juice?↘️'",
+            learnerActivity: "In pairs, learners create two yes/no questions and practice rising intonation. Share with class.",
+            interactivePrompt: "Practice with the sentences below. Click the rising/falling button to check.",
+            activityType: "rising"
+        },
+        {
+            id: 2,
+            title: "⬇️ Falling Intonation (Wh-questions & Statements)",
+            durationMin: 7,
+            startMin: 12,
+            endMin: 19,
+            teacherActivity: "Explain falling intonation at the end of statements and information questions. Example: 'My name is John.' ↘️ 'Where do you live?' ↘️",
+            learnerActivity: "Learners read short statements and wh-questions chorally with falling pitch.",
+            interactivePrompt: "Try these: 'What is your favorite subject?' 'I live in Dar es Salaam.' Decide if falling.",
+            activityType: "falling"
+        },
+        {
+            id: 3,
+            title: "🗣️ Group Practice & Role Play (Application)",
+            durationMin: 7,
+            startMin: 19,
+            endMin: 26,
+            teacherActivity: "Learners in groups perform short dialogues (shopping, asking for direction) using correct intonation. Teacher provides feedback.",
+            learnerActivity: "Act out short role plays with a partner: one uses rising for questions, falling for answers.",
+            interactivePrompt: "🎭 Mini Role Play: 'Excuse me? ↗️ (getting attention) Is the market near here? ↗️' Partner answers with falling intonation.",
+            activityType: "roleplay"
+        },
+        {
+            id: 4,
+            title: "✅ Conclusion & Reflection",
+            durationMin: 4,
+            startMin: 26,
+            endMin: 30,
+            teacherActivity: "Recap difference between rising & falling. Quick oral quiz: teacher says sentence, class signals intonation direction.",
+            learnerActivity: "Students share one real-life situation where intonation matters (e.g., polite questions, expressing excitement).",
+            interactivePrompt: "✨ Quick challenge: listen or read each sentence and choose rising or falling. Reflect!",
+            activityType: "quiz"
+        }
+    ];
+
+    // State management
+    let currentStepIndex = 0;          // 0-index
+    let timerInterval = null;
+    let timerSeconds = 30 * 60;         // 30 minutes in seconds (1800)
+    let isTimerRunning = false;
+    let totalLessonSeconds = 30 * 60;
+
+    // DOM elements
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startTimerBtn');
+    const pauseBtn = document.getElementById('pauseTimerBtn');
+    const resetBtn = document.getElementById('resetTimerBtn');
+    const activeStageLabel = document.getElementById('activeStageLabel');
+    const progressFill = document.getElementById('progressFill');
+    const progressPercentSpan = document.getElementById('progressPercent');
+    const stepsListDiv = document.getElementById('stepsList');
+    const activityTitle = document.getElementById('activityTitle');
+    const activityContent = document.getElementById('activityContent');
+    const interactiveModuleDiv = document.getElementById('interactiveModule');
+
+    // Helper format mm:ss
+    function formatTime(secs) {
+        const mins = Math.floor(secs / 60);
+        const remainSecs = secs % 60;
+        return `${mins.toString().padStart(2, '0')}:${remainSecs.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+        timerDisplay.textContent = formatTime(timerSeconds);
+        // update progress based on elapsed time
+        const elapsedSecs = totalLessonSeconds - timerSeconds;
+        let progressPercent = (elapsedSecs / totalLessonSeconds) * 100;
+        progressPercent = Math.min(100, Math.max(0, progressPercent));
+        progressFill.style.width = `${progressPercent}%`;
+        progressPercentSpan.textContent = `${Math.floor(progressPercent)}% completed`;
+        
+        // Auto-update lesson stage based on elapsed time
+        const elapsedMinutes = elapsedSecs / 60;
+        let newStepIndex = 0;
+        for (let i = 0; i < lessonSteps.length; i++) {
+            if (elapsedMinutes >= lessonSteps[i].startMin && elapsedMinutes <= lessonSteps[i].endMin) {
+                newStepIndex = i;
+                break;
+            }
+            // if elapsed beyond last step end, keep last step
+            if (elapsedMinutes > lessonSteps[lessonSteps.length-1].endMin) {
+                newStepIndex = lessonSteps.length-1;
+            }
+        }
+        if (newStepIndex !== currentStepIndex) {
+            currentStepIndex = newStepIndex;
+            renderCurrentStep();
+            highlightActiveStepInList();
+        }
+        // also update stage indicator text
+        if (lessonSteps[currentStepIndex]) {
+            activeStageLabel.textContent = `${lessonSteps[currentStepIndex].title} (${lessonSteps[currentStepIndex].durationMin} min)`;
+        }
+    }
+
+    // Timer controls
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+            if (isTimerRunning && timerSeconds > 0) {
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds === 0) {
+                    // timer ends
+                    clearInterval(timerInterval);
+                    isTimerRunning = false;
+                    alert("🎉 Lesson time is complete! Well done class. Great intonation practice.");
+                }
+            } else if (timerSeconds <= 0) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        isTimerRunning = false;
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function resetTimer() {
+        pauseTimer();
+        timerSeconds = totalLessonSeconds;
+        updateTimerDisplay();
+        currentStepIndex = 0;
+        renderCurrentStep();
+        highlightActiveStepInList();
+        activeStageLabel.textContent = `${lessonSteps[0].title} (${lessonSteps[0].durationMin} min)`;
+    }
+
+    // Render active step content (activity panel)
+    function renderCurrentStep() {
+        const step = lessonSteps[currentStepIndex];
+        if (!step) return;
+        activityTitle.textContent = step.title;
+        // main content: teacher and learner activities in CBC style
+        let contentHtml = `
+            <div style="margin-bottom: 1rem;">
+                <div style="background:#eef2ef; padding:0.75rem; border-radius:1rem; margin-bottom:0.8rem;">
+                    <strong>👩‍🏫 Teacher's Guide:</strong> ${step.teacherActivity}
+                </div>
+                <div style="background:#f9f6ef; padding:0.75rem; border-radius:1rem;">
+                    <strong>🧑‍🎓 Learner’s Task:</strong> ${step.learnerActivity}
+                </div>
+            </div>
+        `;
+        // Interactive module based on activityType
+        let interactiveHtml = `<div class="interactive-area"><strong>🎤 Interactive Practice:</strong><br/>${step.interactivePrompt}<div id="dynamicPracticeTool"></div></div>`;
+        
+        // additional dynamic tool
+        activityContent.innerHTML = contentHtml;
+        interactiveModuleDiv.innerHTML = interactiveHtml;
+        
+        // Inject specialized intonation practice based on step
+        const practiceContainer = document.getElementById('dynamicPracticeTool');
+        if (practiceContainer) {
+            practiceContainer.innerHTML = generatePracticeTool(step.activityType, step.id);
+        }
+    }
+
+    // generate specific intonation games/sentences based on step
+    function generatePracticeTool(type, stepId) {
+        if (type === "intro") {
+            return `
+                <div class="intonation-demo">
+                    <div class="sentence-card">
+                        <div class="sentence">🗣️ "You like football?" (↗️ Rising for question)</div>
+                        <div class="intonation-buttons">
+                            <button class="rising" onclick="showFeedback('Rising! Yes/No questions usually go up ↗️', this)">🔊 Rising</button>
+                            <button class="falling" onclick="showFeedback('Falling? Not quite. Yes/No questions use rising intonation.', this)">⬇️ Falling</button>
+                        </div>
+                    </div>
+                    <div class="sentence-card">
+                        <div class="sentence">📢 "Close the door." (↘️ Falling for command/statement)</div>
+                        <div class="intonation-buttons">
+                            <button class="falling" onclick="showFeedback('Correct! Falling intonation for statements and commands ↘️', this)">⬇️ Falling</button>
+                            <button class="rising" onclick="showFeedback('Try again. Statements usually fall at the end.', this)">🔊 Rising</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="intonationFeedbackMsg" style="margin-top:10px; font-size:0.85rem; color:#1f5e4b;"></div>
+            `;
+        }
+        else if (type === "rising") {
+            return `
+                <div class="intonation-demo">
+                    <p><strong>⬆️ Rising intonation practice:</strong> (Yes/No questions & listing)</p>
+                    <div class="sentence-card">
+                        <div class="sentence">❓ "Is she a teacher?"</div>
+                        <div><button class="rising" onclick="showFeedback('Great! Rising intonation for yes/no questions ↗️', this)">Practice Rising</button></div>
+                    </div>
+                    <div class="sentence-card">
+                        <div class="sentence">📋 "I need pencils, ↗️ notebooks, ↗️ and rulers."</div>
+                        <div><button onclick="showFeedback('Perfect! Each item in a list rises (except final often falls), but focus on rising pattern.', this)">🎙️ Listen & repeat</button></div>
+                    </div>
+                    <p><em>Create your own yes/no question and speak it with rising pitch!</em></p>
+                </div>
+                <div id="intonationFeedbackMsg" style="margin-top:8px;"></div>
+            `;
+        }
+        else if (type === "falling") {
+            return `
+                <div class="intonation-demo">
+                    <p><strong>⬇️ Falling intonation practice:</strong> (Wh-questions & statements)</p>
+                    <div class="sentence-card">
+                        <div class="sentence">📍 "Where is the nearest market?"</div>
+                        <div><button class="falling" onclick="showFeedback('Yes! Wh-questions use falling intonation ↘️', this)">Check Falling</button></div>
+                    </div>
+                    <div class="sentence-card">
+                        <div class="sentence">🏫 "My school is in Moshi."</div>
+                        <div><button class="falling" onclick="showFeedback('Correct. Statements end with falling pitch.', this)">Verify Falling</button></div>
+                    </div>
+                    <p>🗣️ Say: "What time does the lesson start?" with falling tone.</p>
+                </div>
+                <div id="intonationFeedbackMsg"></div>
+            `;
+        }
+        else if (type === "roleplay") {
+            return `
+                <div class="roleplay-area">
+                    <p><strong>🎭 Partner Dialogue (CBC group work):</strong> Practice rising and falling</p>
+                    <div style="background:#e3f0ea; border-radius:12px; padding:12px;">
+                        <p><strong>A:</strong> Excuse me, ↗️ is this the way to the library? (rising)<br>
+                        <strong>B:</strong> Yes, it's just around the corner. ↘️ (falling)<br>
+                        <strong>A:</strong> What time does it close? ↘️ (falling wh-)<br>
+                        <strong>B:</strong> At 5 o'clock. ↘️ </p>
+                    </div>
+                    <button onclick="showFeedback('Role play enhances fluency! Great collaboration.', this)" style="margin-top:10px; background:#f9b81b; border:none; padding:6px 14px; border-radius:30px;">🎤 Mark as practiced</button>
+                </div>
+                <div id="intonationFeedbackMsg"></div>
+            `;
+        }
+        else if (type === "quiz") {
+            return `
+                <div>
+                    <p>✨ <strong>Check your understanding:</strong> Choose the correct intonation pattern.</p>
+                    <div id="quizContainer">
+                        <div class="sentence-card">1️⃣ "Do you speak English?" <br/>
+                            <button onclick="showFeedback('Rising ↗️ is correct for Yes/No questions!', this)">Rising</button>
+                            <button onclick="showFeedback('No, falling is not typical for yes/no questions.', this)">Falling</button>
+                        </div>
+                        <div class="sentence-card">2️⃣ "What is your name?" <br/>
+                            <button onclick="showFeedback('Falling ↘️ correct for Wh- questions!', this)">Falling</button>
+                            <button onclick="showFeedback('Rising? Wh-questions use falling intonation.', this)">Rising</button>
+                        </div>
+                        <div class="sentence-card">3️⃣ "I love learning intonation!" <br/>
+                            <button onclick="showFeedback('Falling for exclamation/statement ↘️', this)">Falling</button>
+                            <button onclick="showFeedback('Rising not typical here.', this)">Rising</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="intonationFeedbackMsg" style="margin-top:12px;"></div>
+            `;
+        }
+        return `<p>Practice saying sentences with correct pitch. Listen to your voice! 🎤</p>`;
+    }
+
+    // Global feedback function for interactive buttons
+    window.showFeedback = function(message, btnElement) {
+        let feedbackDiv = document.getElementById('intonationFeedbackMsg');
+        if (!feedbackDiv) {
+            // fallback create
+            const container = document.getElementById('dynamicPracticeTool');
+            if (container) {
+                let existing = container.querySelector('#intonationFeedbackMsg');
+                if (!existing) {
+                    const newDiv = document.createElement('div');
+                    newDiv.id = 'intonationFeedbackMsg';
+                    newDiv.style.marginTop = '10px';
+                    newDiv.style.fontSize = '0.85rem';
+                    container.appendChild(newDiv);
+                    feedbackDiv = newDiv;
+                } else {
+                    feedbackDiv = existing;
+                }
+            }
+        }
+        if (feedbackDiv) {
+            feedbackDiv.innerHTML = `<span style="background:#1e4a3b20; padding:0.3rem 0.8rem; border-radius:30px;">💬 ${message}</span>`;
+            setTimeout(() => {
+                if (feedbackDiv) feedbackDiv.innerHTML = '';
+            }, 2000);
+        } else {
+            alert(message);
+        }
+        // small visual feedback on button
+        if (btnElement) {
+            btnElement.style.transform = 'scale(0.95)';
+            setTimeout(() => { if(btnElement) btnElement.style.transform = ''; }, 150);
+        }
+    };
+
+    // Highlight step in list
+    function highlightActiveStepInList() {
+        const stepDivs = document.querySelectorAll('.step-item');
+        stepDivs.forEach((div, idx) => {
+            if (idx === currentStepIndex) {
+                div.classList.add('active-step');
+            } else {
+                div.classList.remove('active-step');
+            }
+        });
+    }
+
+    // Build steps sidebar with click navigation
+    function buildStepsList() {
+        stepsListDiv.innerHTML = '';
+        lessonSteps.forEach((step, idx) => {
+            const stepDiv = document.createElement('div');
+            stepDiv.classList.add('step-item');
+            if (idx === currentStepIndex) stepDiv.classList.add('active-step');
+            stepDiv.innerHTML = `
+                <div class="step-time">⏱️ ${step.startMin}-${step.endMin} min</div>
+                <div class="step-title">${step.title}</div>
+                <div class="step-desc">🎯 ${step.learnerActivity.substring(0, 70)}...</div>
+            `;
+            stepDiv.addEventListener('click', () => {
+                // navigating manually does not change timer but updates activity and stage
+                currentStepIndex = idx;
+                renderCurrentStep();
+                highlightActiveStepInList();
+                activeStageLabel.textContent = `${step.title} (${step.durationMin} min)`;
+                // optional: keep timer sync but don't reset elapsed time; just view change
+                // If needed, but preserve actual lesson timing flow. Good for teacher reference.
+            });
+            stepsListDiv.appendChild(stepDiv);
+        });
+    }
+
+    // initial rendering
+    function init() {
+        buildStepsList();
+        renderCurrentStep();
+        updateTimerDisplay();
+        highlightActiveStepInList();
+        activeStageLabel.textContent = `${lessonSteps[0].title} (${lessonSteps[0].durationMin} min)`;
+        // attach timer events
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+    }
+    
+    init();
+</script>
+</body>
+</html>
